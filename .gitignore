@@ -1,0 +1,18 @@
+fix-nan.js
+pr_diff.patch
+test-mongoose-limit.js
+node_modules/
+.env
+.DS_Store
+dist/
+build/
+*.log
+
+ml_service/indoor_outdoor_model_final/
+
+# Uploads
+public/
+
+# Firebase Service Account Keys
+smart-tourism-*.json
+*firebase-adminsdk*.json

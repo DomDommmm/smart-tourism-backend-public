@@ -1,0 +1,372 @@
+###
+### CARS API Testing
+### Recommendation System with Middleware
+###
+
+### Variables
+@baseUrl = http://localhost:3000/api
+@token = paste_access_token_from_register_or_login_here
+
+---
+
+### ANALYZE USER INTENT - Requires local Ollama
+POST {{baseUrl}}/recommend/analyze-intent
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "prompt": "Tìm cho tôi một nơi yên tĩnh, có wifi mạnh để làm việc"
+}
+
+---
+
+### 0. REGISTER - Create MongoDB-backed user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "API Test User",
+  "email": "api-test@example.com",
+  "password": "password123"
+}
+
+---
+
+### 0b. LOGIN - Copy data.token into @token
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "api-test@example.com",
+  "password": "password123"
+}
+
+---
+
+###  1. SUCCESSFUL REQUEST - Get Recommendations
+### Test: All middlewares working correctly
+GET {{baseUrl}}/recommend/places?lat=21.0285&lng=105.8537&radius=5
+Authorization: Bearer {{token}}
+
+---
+
+###  2. AUTH ERROR - No Token
+### Test: Missing authentication
+GET {{baseUrl}}/recommend/places?lat=21.0285&lng=105.8537
+# Expected: 401 - No token provided
+
+---
+
+###  3. AUTH ERROR - Invalid Token
+### Test: Invalid JWT token
+GET {{baseUrl}}/recommend/places?lat=21.0285&lng=105.8537
+Authorization: Bearer invalid_token_here
+# Expected: 401 - Invalid or expired token
+
+---
+
+###  4. VALIDATION ERROR - Invalid Latitude
+### Test: Latitude out of range
+GET {{baseUrl}}/recommend/places?lat=200&lng=105.8537
+Authorization: Bearer {{token}}
+# Expected: 400 - Latitude phải >= -90
+
+---
+
+###  5. VALIDATION ERROR - Invalid Longitude
+### Test: Longitude out of range
+GET {{baseUrl}}/recommend/places?lat=21.0285&lng=250
+Authorization: Bearer {{token}}
+# Expected: 400 - Longitude phải >= -180
+
+---
+
+###  6. VALIDATION ERROR - Missing Latitude
+### Test: Missing required parameter
+GET {{baseUrl}}/recommend/places?lng=105.8537
+Authorization: Bearer {{token}}
+# Expected: 400 - Latitude là bắt buộc
+
+---
+
+###  7. VALIDATION ERROR - Invalid Radius
+### Test: Radius out of valid range
+GET {{baseUrl}}/recommend/places?lat=21.0285&lng=105.8537&radius=100
+Authorization: Bearer {{token}}
+# Expected: 400 - Bán kính phải <= 50 km
+
+---
+
+###  8. SUCCESSFUL REQUEST - With Custom Radius
+### Test: Valid request with custom radius
+GET {{baseUrl}}/recommend/places?lat=21.0329&lng=105.8395&radius=10
+Authorization: Bearer {{token}}
+
+---
+
+###  9. SUCCESSFUL REQUEST - Hanoi Center
+### Test: Different location (Hanoi city center)
+GET {{baseUrl}}/recommend/places?lat=21.0285&lng=105.8537
+Authorization: Bearer {{token}}
+
+---
+
+###  10. SUCCESSFUL REQUEST - HCMC
+### Test: Different city (Ho Chi Minh City)
+GET {{baseUrl}}/recommend/places?lat=10.7769&lng=106.7009&radius=5
+Authorization: Bearer {{token}}
+
+---
+
+###  11. SUCCESSFUL REQUEST - Da Nang
+### Test: Beach city
+GET {{baseUrl}}/recommend/places?lat=16.0544&lng=108.2022&radius=8
+Authorization: Bearer {{token}}
+
+---
+
+###  TEST NOTES
+###
+### 1. Response Structure:
+###    {
+###      "success": true,
+###      "data": {
+###        "user": { "id": "665f..." },
+###        "location": { "lat": 21.0285, "lng": 105.8537 },
+###        "weather": { condition, temperature, humidity, uvIndex, rainfall },
+###        "weights": { alpha, beta, gamma },
+###        "recommendations": [
+###          {
+###            "id": "place_001",
+###            "name": "Place Name",
+###            "recommendationScore": "8.7",
+###            "distance": 0.8,
+###            "scores": { weather, distance, preference }
+###          }
+###        ]
+###      }
+###    }
+###
+### 2. Middleware Execution Order:
+###    Rate Limit → Auth → Validation → Weather Context → Controller
+###
+### 3. Users:
+###    - Register or login with MongoDB-backed users.
+###    - JWT payload uses `sub` with the MongoDB User _id.
+###
+### 4. Weather Conditions:
+###    - clear: alpha=0.2, beta=0.35, gamma=0.45
+###    - rainy: alpha=0.5, beta=0.2, gamma=0.3
+###    - stormy: alpha=0.6, beta=0.15, gamma=0.25
+###    - cloudy: alpha=0.35, beta=0.3, gamma=0.35
+###
+### 5. Rate Limits:
+###    - Recommendation: 20 requests / 15 minutes
+###    - Auth: 5 requests / 15 minutes
+###    - Heartbeat: 100 requests / 1 minute
+###
+
+---
+
+### ================================
+### SAFETY & SOS ENDPOINTS (API #7-10)
+### ================================
+
+### 12. POST /api/safety/heartbeat (API #7)
+### Test: Send location tracking (heartbeat)
+POST {{baseUrl}}/safety/heartbeat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lat": 21.0285,
+  "lng": 105.8537,
+  "isMoving": true,
+  "speed": 45,
+  "accuracy": 10,
+  "clientRecordedAt": "2026-06-14T09:00:00.000Z"
+}
+
+---
+
+### 13. POST /api/safety/heartbeat - High Speed Alert
+### Test: Speed > 80 km/h should trigger high_speed riskLevel
+POST {{baseUrl}}/safety/heartbeat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lat": 21.0285,
+  "lng": 105.8537,
+  "isMoving": true,
+  "speed": 95,
+  "accuracy": 10,
+  "clientRecordedAt": "2026-06-14T09:15:00.000Z"
+}
+
+---
+
+### 14. POST /api/safety/sos (API #8)
+### Test: Send SOS emergency request
+POST {{baseUrl}}/safety/sos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "emergencyType": "accident",
+  "severity": 4,
+  "lat": 21.0285,
+  "lng": 105.8537
+}
+
+---
+
+### 15. POST /api/safety/sos - Medical Emergency
+### Test: Send medical emergency SOS
+POST {{baseUrl}}/safety/sos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "emergencyType": "medical",
+  "severity": 5,
+  "lat": 21.0329,
+  "lng": 105.8395
+}
+
+---
+
+### 16. GET /api/safety/sos/:sosId (API #9)
+### Test: Check SOS status
+### Note: Replace sosId with actual MongoDB _id from previous SOS request
+GET {{baseUrl}}/safety/sos/665f00000000000000000000
+Authorization: Bearer {{token}}
+
+---
+
+### 17. PUT /api/safety/sos/:sosId/cancel (API #10)
+### Test: Cancel SOS request
+### Note: Replace sosId with actual MongoDB _id
+PUT {{baseUrl}}/safety/sos/665f00000000000000000000/cancel
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "reason": "False alarm - situation resolved"
+}
+
+---
+
+### ================================
+### HEARTBEAT HISTORY ENDPOINTS (API #11-13)
+### ================================
+
+### 18. GET /api/heartbeat/stats (API #11)
+### Test: Get heartbeat statistics
+GET {{baseUrl}}/heartbeat/stats
+Authorization: Bearer {{token}}
+
+---
+
+### 19. GET /api/heartbeat/history (API #12)
+### Test: Get heartbeat history with pagination
+GET {{baseUrl}}/heartbeat/history?limit=10&offset=0
+Authorization: Bearer {{token}}
+
+---
+
+### 20. GET /api/heartbeat/history - Load More
+### Test: Pagination - next batch
+GET {{baseUrl}}/heartbeat/history?limit=10&offset=10
+Authorization: Bearer {{token}}
+
+---
+
+### 21. POST /api/heartbeat/clear (API #13)
+### Test: Clear all heartbeat history
+POST {{baseUrl}}/heartbeat/clear
+Authorization: Bearer {{token}}
+
+---
+
+### ================================
+### TEST NOTES FOR NEW FEATURES
+### ================================
+###
+### Safety Endpoints:
+### - API #7: POST /api/safety/heartbeat
+###   Input: lat, lng, isMoving, speed, accuracy, clientRecordedAt
+###   Output: riskLevel (normal|high_speed), nextHeartbeatInSeconds = 60 for demo
+###   Storage: MongoDB Heartbeat document with user ObjectId ref
+###
+### - API #8: POST /api/safety/sos
+###   Input: emergencyType, severity, lat, lng
+###   Output: sosId (MongoDB SOS _id)
+###   Storage: MongoDB SOS document with user ObjectId ref
+###
+### - API #9: GET /api/safety/sos/:sosId
+###   Returns: SOS request details (must belong to current user)
+###
+### - API #10: PUT /api/safety/sos/:sosId/cancel
+###   Input: reason
+###   Updates: status to "cancelled", adds reason and cancelledAt
+###
+### Heartbeat History Endpoints:
+### - API #11: GET /api/heartbeat/stats
+###   Returns: totalHeartbeats, averageSpeed, maxSpeed, minSpeed, movingPercentage
+###   Filter: Heartbeat.find({ user: req.user._id })
+###
+### - API #12: GET /api/heartbeat/history
+###   Query: limit (default 50, max 100), offset (default 0)
+###   Returns: pagination info + sliced history
+###
+### - API #13: POST /api/heartbeat/clear
+###   Clears all heartbeats for current user
+###   Updates: Heartbeat.deleteMany({ user: req.user._id })
+###
+
+---
+
+### ================================
+### PAYMENT ENDPOINTS (VNPay Sandbox)
+### ================================
+
+### 22. POST /api/payments/vnpay/create-url
+### Test: Create VNPay sandbox payment URL for Plus plan
+### Note: Backend determines amount. Frontend must not send amount.
+POST {{baseUrl}}/payments/vnpay/create-url
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plan": "plus",
+  "billingPeriod": "monthly"
+}
+
+---
+
+### 23. POST /api/payments/vnpay/create-url
+### Test: Create VNPay sandbox payment URL for Premium plan
+POST {{baseUrl}}/payments/vnpay/create-url
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plan": "premium",
+  "billingPeriod": "monthly"
+}
+
+---
+
+### 24. GET /api/payments/:paymentId
+### Test: Get payment detail
+### Note: Replace paymentId with id returned from create-url response.
+GET {{baseUrl}}/payments/665f00000000000000000000
+Authorization: Bearer {{token}}
+
+### Payment Notes:
+### - plus amount: 20000 VND
+### - premium amount: 100000 VND
+### - billingPeriod is optional and defaults to monthly. Use "annually" for annual pricing.
+### - Successful VNPay return updates user role to plus/premium.
+### - VNPay return endpoint redirects to frontend success/fail URL.

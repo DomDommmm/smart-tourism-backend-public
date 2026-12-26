@@ -1,0 +1,680 @@
+[
+  {
+    "googlePlaceId": "synthetic-demo-001",
+    "name": "DEMO — Quiet Corner Cafe",
+    "type": "cafe",
+    "attributes": [
+      "workspace"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.62,
+        10.7
+      ]
+    },
+    "address": "Synthetic demo address 01 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 480,
+        "close": 1260
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 480,
+        "close": 1260
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 480,
+        "close": 1260
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 480,
+        "close": 1260
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 480,
+        "close": 1260
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 480,
+        "close": 1260
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 480,
+        "close": 1260
+      }
+    ],
+    "googleRating": 4.5,
+    "googleReviews": 2,
+    "indoor": true,
+    "outdoor": false,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "cafe"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The Wi-Fi is fast and reliable. The indoor seating is quiet and comfortable.",
+      "Synthetic review: There are plenty of power outlets for studying."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-002",
+    "name": "DEMO — Lantern Garden Restaurant",
+    "type": "restaurant",
+    "attributes": [
+      "romantic",
+      "outdoor-seating"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.629,
+        10.707
+      ]
+    },
+    "address": "Synthetic demo address 02 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 600,
+        "close": 1320
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 600,
+        "close": 1320
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 600,
+        "close": 1320
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 600,
+        "close": 1320
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 600,
+        "close": 1320
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 600,
+        "close": 1320
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 600,
+        "close": 1320
+      }
+    ],
+    "googleRating": 4.2,
+    "googleReviews": 2,
+    "indoor": true,
+    "outdoor": true,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "restaurant"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The food is tasty and the service is friendly.",
+      "Synthetic review: The garden seating is spacious with a pleasant atmosphere."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-003",
+    "name": "DEMO — Willow Park",
+    "type": "park",
+    "attributes": [
+      "kid-friendly",
+      "sightseeing",
+      "pet-friendly"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.638,
+        10.714
+      ]
+    },
+    "address": "Synthetic demo address 03 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 360,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 360,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 360,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 360,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 360,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 360,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 360,
+        "close": 1140
+      }
+    ],
+    "googleRating": 4,
+    "googleReviews": 2,
+    "indoor": false,
+    "outdoor": true,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "park"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The outdoor paths are spacious and peaceful.",
+      "Synthetic review: The garden has shaded benches and a nice view."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-004",
+    "name": "DEMO — Paper Lantern Gallery",
+    "type": "museum",
+    "attributes": [
+      "sightseeing",
+      "workshop"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.647,
+        10.721
+      ]
+    },
+    "address": "Synthetic demo address 04 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 540,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 540,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 540,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 540,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 540,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 540,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 540,
+        "close": 1020
+      }
+    ],
+    "googleRating": 4.4,
+    "googleReviews": 2,
+    "indoor": true,
+    "outdoor": false,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "museum"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The indoor rooms are quiet and clean.",
+      "Synthetic review: Friendly staff explain the exhibits clearly."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-005",
+    "name": "DEMO — Glasshouse Market",
+    "type": "shopping",
+    "attributes": [
+      "kid-friendly"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.656,
+        10.728
+      ]
+    },
+    "address": "Synthetic demo address 05 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 540,
+        "close": 1200
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 540,
+        "close": 1200
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 540,
+        "close": 1200
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 540,
+        "close": 1200
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 540,
+        "close": 1200
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 540,
+        "close": 1200
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 540,
+        "close": 1200
+      }
+    ],
+    "googleRating": 3.9,
+    "googleReviews": 2,
+    "indoor": true,
+    "outdoor": false,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "shopping"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The indoor market is spacious but can get crowded.",
+      "Synthetic review: Service is helpful during quieter hours."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-006",
+    "name": "DEMO — Riverside Picnic Garden",
+    "type": "park",
+    "attributes": [
+      "outdoor-seating",
+      "sightseeing"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.665,
+        10.735
+      ]
+    },
+    "address": "Synthetic demo address 06 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 420,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 420,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 420,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 420,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 420,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 420,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 420,
+        "close": 1080
+      }
+    ],
+    "googleRating": 4.3,
+    "googleReviews": 2,
+    "indoor": false,
+    "outdoor": true,
+    "besideWater": true,
+    "imageUrl": "",
+    "tags": [
+      "park"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The outdoor riverside area has a relaxing view.",
+      "Synthetic review: The open space is suitable for a quiet walk."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-007",
+    "name": "DEMO — Blue Horizon Beach",
+    "type": "beach",
+    "attributes": [
+      "adventure",
+      "sightseeing"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.674,
+        10.742
+      ]
+    },
+    "address": "Synthetic demo address 07 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 360,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 360,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 360,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 360,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 360,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 360,
+        "close": 1080
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 360,
+        "close": 1080
+      }
+    ],
+    "googleRating": 4.1,
+    "googleReviews": 2,
+    "indoor": false,
+    "outdoor": true,
+    "besideWater": true,
+    "imageUrl": "",
+    "tags": [
+      "beach"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The beach is open and breezy.",
+      "Synthetic review: The water view is beautiful but there is little shade."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-008",
+    "name": "DEMO — Twilight Music Lounge",
+    "type": "bar",
+    "attributes": [
+      "live-music"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.683,
+        10.749
+      ]
+    },
+    "address": "Synthetic demo address 08 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 1020,
+        "close": 1410
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 1020,
+        "close": 1410
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 1020,
+        "close": 1410
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 1020,
+        "close": 1410
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 1020,
+        "close": 1410
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 1020,
+        "close": 1410
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 1020,
+        "close": 1410
+      }
+    ],
+    "googleRating": 3.8,
+    "googleReviews": 2,
+    "indoor": true,
+    "outdoor": false,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "bar"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The music is loud and the indoor lounge has a lively ambience.",
+      "Synthetic review: The drinks are good and the service is friendly."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-009",
+    "name": "DEMO — Cloud Trail Lookout",
+    "type": "mountain",
+    "attributes": [
+      "adventure",
+      "sightseeing"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.692,
+        10.756
+      ]
+    },
+    "address": "Synthetic demo address 09 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 420,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 420,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 420,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 420,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 420,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 420,
+        "close": 1020
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 420,
+        "close": 1020
+      }
+    ],
+    "googleRating": 4.6,
+    "googleReviews": 2,
+    "indoor": false,
+    "outdoor": true,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "mountain"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The outdoor trail is peaceful and has a spacious viewpoint.",
+      "Synthetic review: The hilltop offers an excellent scenic view."
+    ]
+  },
+  {
+    "googlePlaceId": "synthetic-demo-010",
+    "name": "DEMO — Rainy Day Workshop",
+    "type": "entertainment",
+    "attributes": [
+      "workshop",
+      "kid-friendly"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        106.701,
+        10.763
+      ]
+    },
+    "address": "Synthetic demo address 10 (not a real business)",
+    "operatingHours": [
+      {
+        "dayOfWeek": 0,
+        "open": 540,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 1,
+        "open": 540,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 2,
+        "open": 540,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 3,
+        "open": 540,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 4,
+        "open": 540,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 5,
+        "open": 540,
+        "close": 1140
+      },
+      {
+        "dayOfWeek": 6,
+        "open": 540,
+        "close": 1140
+      }
+    ],
+    "googleRating": 4,
+    "googleReviews": 2,
+    "indoor": true,
+    "outdoor": false,
+    "besideWater": false,
+    "imageUrl": "",
+    "tags": [
+      "entertainment"
+    ],
+    "description": "Entirely fictional sample created for development and testing; coordinates, ratings and reviews are synthetic.",
+    "reviews": [
+      "Synthetic review: The indoor workshop is comfortable on rainy days.",
+      "Synthetic review: There is enough space and helpful staff."
+    ]
+  }
+]
